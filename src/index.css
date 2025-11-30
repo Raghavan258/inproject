@@ -1,0 +1,1041 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #111827;
+  background-color: transparent;
+  font-size: 25px;
+}
+
+body {
+  margin: 0;
+  font-family: "Lora", serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: linear-gradient(180deg, #0b1f33 0%, #12324a 45%, #184a6a 100%);
+  color: #f9fafb;
+}
+
+
+
+.app-root {
+  min-height: 100vh;
+}
+
+/* Navbar */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  background: #111827;
+  color: #f9fafb;
+}
+
+.navbar-logo {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-link {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav-link.active {
+  color: #ffffff;
+  border-bottom: 2px solid #fbbf24;
+}
+
+.btn-logout {
+  background: transparent;
+  border: 1px solid #f9fafb;
+  color: #f9fafb;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Generic page */
+
+.page {
+  padding: 32px min(5vw, 48px);
+  /* let body gradient show through */
+  background: transparent;
+}
+
+/* Login page */
+
+.login-video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.login-page {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  overflow-y: auto;        /* allow vertical scroll */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+
+/* dark overlay */
+/* video just above body, below overlay + content */
+
+
+/* dark overlay above video */
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;      /* <-- was -1 */
+}
+
+/* login content above overlay */
+.login-content {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  z-index: 2;
+}
+
+
+
+/* glass card */
+.login-card.login-card--glass {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 18px 20px;              /* fixed padding, no negative value */
+  max-width: 420px;                /* keeps card narrow so CAPTCHA row fits */
+  width: 100%;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+}
+
+
+.login-header {
+  margin-bottom: 16px;
+}
+
+/* headings white, supporting text cream */
+
+.login-title {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.login-subtitle,
+.login-footer-text {
+  color: #ffe7c4;
+  font-size: 0.95rem;
+}
+
+.login-error {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
+.login-success {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.85rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-label,
+.student-progress-meta,
+.login-footer-text,
+.password-hint {
+  font-size: 0.95rem;
+}
+
+/* inputs: Ashoka Chakra blue with white text */
+
+.form-input {
+  border-radius: 999px;
+  border: 1px solid #054187;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  outline: none;
+  background: #054187;
+  color: #ffffff;
+}
+
+.form-input::placeholder {
+  color: #e5e7eb;
+}
+
+.form-input:focus {
+  border-color: #001f54;
+  box-shadow: 0 0 0 1px rgba(0, 31, 84, 0.4);
+}
+
+.form-textarea {
+  border-radius: 12px;
+  border: 1px solid #054187;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  resize: vertical;
+  background: #054187;
+  color: #ffffff;
+}
+
+/* primary button: saffron with white text */
+
+.btn-primary {
+  margin-top: 12px;
+  width: 100%;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #ff9933;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #e6862b;
+}
+
+.login-footer-text {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: #ffe7c4;
+  text-align: center;
+}
+
+/* chips (Create an account, Back to login) */
+
+.link-chip {
+  background: #ffffff;
+  color: #054187;
+  border: 1px solid #054187;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Password hint */
+
+.password-hint {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: #e5e7eb;
+}
+
+/* Home page */
+
+.hero {
+  padding: 24px 0 12px;
+}
+
+.hero-title {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+  color: #f9fafb;
+}
+
+.hero-text {
+  font-size: 1.05rem;
+  color: #e5e7eb;
+}
+.hero-actions {
+  margin-top: 16px;
+}
+
+/* grid holding the three big cards */
+.grid-sections {
+  margin-top: 28px;
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 1024px) {
+  .grid-sections {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  padding: 18px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color: #0b1f33;
+}
+
+/* slightly darker text for headings, larger font */
+.card-title {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #082341;
+}
+
+.card-text {
+  margin: 0;
+  font-size: 1rem;
+  color: #1f2933;
+}
+
+/* Articles list (if used elsewhere) */
+
+.articles-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.article-item {
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* Citizen learning path */
+
+.learning-path {
+  margin-top: 16px;
+}
+
+.learning-path-line {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.learning-path-line-filled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  transition: width 0.3s ease;
+}
+
+.learning-path-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.learning-path-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.learning-path-step--current .learning-path-node {
+  background: #2563eb;
+  color: #f9fafb;
+}
+
+.learning-path-step--done .learning-path-node {
+  background: #22c55e;
+  color: #f9fafb;
+}
+
+.learning-path-node {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  background: #ffffff;
+}
+
+.learning-path-label {
+  margin-top: 4px;
+}
+
+/* Admin stats */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.admin-stat {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+.admin-stat-value {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.admin-stat-label {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.admin-stat-hint {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* Educator modules */
+
+.educator-modules {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.educator-module-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.educator-module-name {
+  font-weight: 500;
+}
+
+.educator-module-status {
+  font-size: 0.78rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.educator-module-status--published {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.educator-module-status--draft {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.educator-module-status--in-review {
+  background: #fef9c3;
+  color: #92400e;
+}
+
+/* Legal expert tasks */
+
+.legal-tasks {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legal-task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.legal-task-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #7c3aed;
+  margin-top: 6px;
+}
+
+.legal-task-title {
+  font-weight: 600;
+}
+
+.legal-task-hint {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Citizen progress */
+
+.student-progress {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.student-progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.student-progress-bar {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.student-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+.student-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Generic link chips */
+
+.student-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+
+/* (Note: login page overrides link-chip for its own buttons) */
+.link-chip {
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.link-chip:hover {
+  background: #e5e7eb;
+}
+
+.link-chip--danger {
+  border-color: #fecaca;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Student query form */
+
+.student-query-form {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Duties checklists */
+
+.duties-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.duty-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.duty-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.duty-checkbox {
+  width: 16px;
+  height: 16px;
+}
+
+.duty-text {
+  color: #374151;
+}
+
+.duty-text--done {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.duty-status {
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Video library */
+
+.video-grid {
+  margin-top: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.video-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  display: flex;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.video-thumbnail {
+  width: 140px;
+  height: 80px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e0f2fe, #c7d2fe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-thumb-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.video-info {
+  flex: 1;
+}
+
+.video-title {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+}
+
+.video-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Notes & quizzes grids */
+
+.notes-grid,
+.quiz-grid {
+  margin-top: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .notes-grid,
+  .quiz-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.note-card,
+.quiz-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  font-size: 0.95rem;
+}
+
+.note-title,
+.quiz-title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.note-summary,
+.quiz-meta {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: #6b7280;
+}
+
+/* Forums */
+
+.forum-grid {
+  margin-top: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .forum-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.forum-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  font-size: 0.95rem;
+}
+
+.forum-title {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+}
+
+.forum-meta {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Card actions */
+
+.card-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Simple centered modal */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.modal-card {
+  background: rgb(44, 44, 85);
+  color: #111827;              /* dark text inside modal */
+  padding: 0;
+  overflow: hidden;
+}
+
+.modal-title {
+  color:rgb(255, 255, 255);
+}
+
+.modal-text {
+  color: rgb(255, 255, 255);
+}
+
+/* Table text inside admin/citizen modals */
+.admin-table th,
+.admin-table td {
+  color: rgb(255, 255, 255);
+}
+
+/* Admin tables */
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+
+
+.admin-table th {
+  background: navy;
+  font-weight: 600;
+}
+
+/* Admin article management shared styles */
+
+.admin-article-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-article-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-size: 0.9rem;
+}
+
+.admin-article-title {
+  font-weight: 600;
+}
+
+.admin-article-meta {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.admin-article-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.admin-article-empty {
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.admin-article-form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-article-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.role-hero {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  height: 180px;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.4);
+}
+
+.role-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.65) contrast(1.05);
+}
+
+.role-hero-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.role-hero-title {
+  margin: 0 0 6px;
+  font-family: "Lora", serif;
+  font-size: 1.6rem;
+  color: #f9fafb;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.role-hero-text {
+  margin: 0;
+  max-width: 460px;
+  font-size: 0.95rem;
+  color: #e5e7eb;
+}
+
+/* Slight tint variants by role */
+.role-hero--citizen .role-hero-overlay {
+  background: linear-gradient(90deg, rgba(5, 65, 135, 0.75), rgba(0, 0, 0, 0.2));
+}
+
+.role-hero--educator .role-hero-overlay {
+  background: linear-gradient(90deg, rgba(24, 74, 106, 0.8), rgba(0, 0, 0, 0.2));
+}
+
+.role-hero--legal .role-hero-overlay {
+  background: linear-gradient(90deg, rgba(67, 56, 202, 0.8), rgba(0, 0, 0, 0.2));
+}
+/* Citizen hero image strip */
+
+.citizen-hero-strip {
+  margin-top: 8px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.citizen-hero-card {
+  flex: 1 1 260px;
+  max-width: 360px;
+  border: none;
+  padding: 0;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.citizen-hero-image {
+  width: 100%;
+  height: 250px;      /* adjust height as you like */
+  object-fit: cover;  /* this keeps the image nicely cropped */
+  display: block;
+}
+
+.citizen-hero-caption {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #12324a;
+  background: #f9fafb;
+}
+
+.constitution-strip {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.constitution-card {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.constitution-card--active {
+  box-shadow: 0 14px 32px rgba(59, 130, 246, 0.55);
+  transform: translateY(-2px);
+}
+
+.constitution-card-image {
+  display: block;
+  width: 220px;
+  height: 130px;
+  object-fit: cover;
+}
+
+.constitution-card-label {
+  display: block;
+  padding: 8px 10px;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f9fafb;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.constitution-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.constitution-detail-image {
+  width: 100%;
+  max-height: 260px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .constitution-detail-body {
+    flex-direction: row;
+  }
+
+  .constitution-detail-image {
+    width: 40%;
+  }
+
+  .constitution-detail-text {
+    flex: 1;
+  }
+}
